@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Windows Security - Insider Threat Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Windows Security</h2>
+    <ul>
+        <li>Dashboard</li>
+        <li>Threat Monitoring</li>
+        <li>User Activity</li>
+        <li>Alerts</li>
+        <li>Logs</li>
+        <li>Settings</li>
+    </ul>
+</div>
+
+<div class="main">
+    <div class="header">
+        <h1>AI Insider Threat Detection System</h1>
+        <p>Real-Time Organizational Security Monitoring</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Logs</h3>
+            <p>{{ total }}</p>
+        </div>
+
+        <div class="card danger">
+            <h3>Threats Detected</h3>
+            <p>{{ threats }}</p>
+        </div>
+
+        <div class="card success">
+            <h3>Normal Activities</h3>
+            <p>{{ normals }}</p>
+        </div>
+    </div>
+
+    <div class="table-section">
+        <h2>Recent Security Activities</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Logins</th>
+                    <th>File Access</th>
+                    <th>Data Transfer</th>
+                    <th>Access Hour</th>
+                    <th>Risk Score</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.username }}</td>
+                    <td>{{ log.login_count }}</td>
+                    <td>{{ log.file_access_count }}</td>
+                    <td>{{ log.data_transfer }}</td>
+                    <td>{{ log.access_hour }}</td>
+                    <td>{{ log.risk_score }}</td>
+
+                    <td>
+                        {% if log.status == "Threat Detected" %}
+                            <span class="threat">{{ log.status }}</span>
+                        {% else %}
+                            <span class="normal">{{ log.status }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
